@@ -1,0 +1,98 @@
+{
+  "name": "adaptaa",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "=https://brasilapi.com.br/api/cep/v1/{{ $json.cep }}/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        48,
+        16
+      ],
+      "id": "58c932c2-1c57-42fb-bf4f-0dedd47e630e",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "formTitle": "cep",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "cep",
+              "fieldType": "number"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -208,
+        16
+      ],
+      "id": "378ba040-6960-45dc-8aab-ba0c46f57ef5",
+      "name": "On form submission",
+      "webhookId": "8caa367d-3c0f-4c6c-9ccf-4613a6813ff4"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "sucesso",
+        "completionMessage": "=- cep: {{ $json.cep }}\n- estado: {{ $json.state }}\n- cidade: {{ $json.city }}\n- bairro: {{ $json.neighborhood }}\n- rua:{{ $json.street }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        272,
+        16
+      ],
+      "id": "a3ff9271-d334-4643-9016-2b097731052e",
+      "name": "Form",
+      "webhookId": "bf666a0b-ec75-4bb9-b740-6cdf9e71dcc6"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "62d1d82b-be31-46fa-ac6e-4f185625dc16",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3549e3bfc31e338eb36b516a735470568a91c08df7068a24d1e4cffae01b919c"
+  },
+  "id": "kHdTqPxqXc3T9E2F",
+  "tags": []
+}
